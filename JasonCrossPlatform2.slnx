@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="CoinRush.Runtime.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="CoinRush.Tests.PlayMode.csproj" />
+</Solution>
