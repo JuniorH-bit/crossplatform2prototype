@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// The level exit. It is red/locked until five coins are collected, then turns green.
-/// Touching it while unlocked asks the GameManager to trigger victory.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class ExitDoor : MonoBehaviour
 {
@@ -41,7 +37,6 @@ public class ExitDoor : MonoBehaviour
         }
     }
 
-    /// <summary>Colours the door green when unlocked, red when locked.</summary>
     public void RefreshVisual()
     {
         if (doorRenderer != null)
@@ -50,7 +45,6 @@ public class ExitDoor : MonoBehaviour
         }
     }
 
-    /// <summary>Player enters the door. Returns true if this triggered victory.</summary>
     public bool TryEnter()
     {
         if (GameManager.Instance == null)
@@ -69,7 +63,6 @@ public class ExitDoor : MonoBehaviour
         }
     }
 
-    // Stay covers the case where the exit unlocks while the player is already inside it.
     private void OnTriggerStay2D(Collider2D other)
     {
         if (other.GetComponentInParent<PlayerController>() != null)

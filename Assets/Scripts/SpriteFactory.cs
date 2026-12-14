@@ -1,16 +1,11 @@
 using UnityEngine;
 
-/// <summary>
-/// Creates simple white sprites (square, circle, triangle) in code so the project
-/// needs no imported art. Colour is applied through SpriteRenderer.color.
-/// </summary>
 public static class SpriteFactory
 {
     private static Sprite square;
     private static Sprite circle;
     private static Sprite triangle;
 
-    /// <summary>1x1 unit square.</summary>
     public static Sprite Square
     {
         get
@@ -20,7 +15,6 @@ public static class SpriteFactory
         }
     }
 
-    /// <summary>1x1 unit circle.</summary>
     public static Sprite Circle
     {
         get
@@ -30,7 +24,6 @@ public static class SpriteFactory
         }
     }
 
-    /// <summary>1x1 unit triangle pointing up (used for spikes).</summary>
     public static Sprite Triangle
     {
         get
@@ -46,7 +39,7 @@ public static class SpriteFactory
         tex.SetPixel(0, 0, Color.white);
         tex.Apply();
         tex.filterMode = FilterMode.Point;
-        tex.hideFlags = HideFlags.HideAndDontSave; // Survives scene loads.
+        tex.hideFlags = HideFlags.HideAndDontSave; 
 
         Sprite s = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
         s.hideFlags = HideFlags.HideAndDontSave;
@@ -75,8 +68,8 @@ public static class SpriteFactory
                 }
                 else
                 {
-                    float t = (y + 0.5f) / size;             // 0 at bottom, 1 at top
-                    float halfWidth = (1f - t) * half;       // triangle narrows towards the top
+                    float t = (y + 0.5f) / size;            
+                    float halfWidth = (1f - t) * half;      
                     float dx = Mathf.Abs(x + 0.5f - half);
                     alpha = Mathf.Clamp01(halfWidth - dx);
                 }

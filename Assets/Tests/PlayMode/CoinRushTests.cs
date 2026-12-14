@@ -5,16 +5,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 
-/// <summary>
-/// Automated Unity Test Framework (PlayMode) tests for Coin Rush.
-/// Category names in the comments: UNIT, REGRESSION, ACCEPTANCE.
-/// Run them in Window > General > Test Runner > PlayMode > Run All.
-/// </summary>
 public class CoinRushTests
 {
     private readonly List<GameObject> spawned = new List<GameObject>();
-
-    // ------------------------------------------------------------------ setup / helpers
 
     [SetUp]
     public void SetUp()
@@ -25,7 +18,6 @@ public class CoinRushTests
     [TearDown]
     public void TearDown()
     {
-        // Destroy in reverse order; DestroyImmediate so GameManager.Instance is cleared before the next test.
         for (int i = spawned.Count - 1; i >= 0; i--)
         {
             if (spawned[i] != null)
@@ -69,7 +61,7 @@ public class CoinRushTests
         go.transform.position = position;
         PlayerController player = go.AddComponent<PlayerController>();
         go.GetComponent<BoxCollider2D>().size = new Vector2(0.8f, 1f);
-        player.UseKeyboardInput = false; // Tests drive the player through code, not the keyboard.
+        player.UseKeyboardInput = false; 
         return player;
     }
 
@@ -77,7 +69,7 @@ public class CoinRushTests
     {
         GameObject go = Make("Coin");
         go.transform.position = position;
-        go.AddComponent<CircleCollider2D>().radius = 0.4f; // Collider first: Coin requires one.
+        go.AddComponent<CircleCollider2D>().radius = 0.4f; 
         return go.AddComponent<Coin>();
     }
 
@@ -107,9 +99,6 @@ public class CoinRushTests
         }
     }
 
-    // ------------------------------------------------------------------ 1. COIN COLLECTION -> SCORE
-
-    // UNIT
     [Test]
     public void Coin_Collect_IncreasesScore()
     {
@@ -123,7 +112,6 @@ public class CoinRushTests
         Assert.AreEqual(1, gm.CoinsCollected);
     }
 
-    // REGRESSION: a coin must never be counted twice.
     [Test]
     public void Coin_CollectedTwice_OnlyScoresOnce()
     {
@@ -137,9 +125,6 @@ public class CoinRushTests
         Assert.AreEqual(coin.ScoreValue, gm.Score);
     }
 
-    // ------------------------------------------------------------------ 2. DAMAGE -> HEALTH
-
-    // UNIT
     [Test]
     public void PlayerHealth_TakeDamage_DecreasesHealth()
     {
@@ -151,7 +136,6 @@ public class CoinRushTests
         Assert.AreEqual(2, health.CurrentHealth);
     }
 
-    // REGRESSION: after a hit the player is briefly invulnerable.
     [Test]
     public void PlayerHealth_SecondHitDuringInvulnerability_IsIgnored()
     {
@@ -163,7 +147,6 @@ public class CoinRushTests
         Assert.AreEqual(2, health.CurrentHealth);
     }
 
-    // REGRESSION: health never goes below zero and zero health = game over.
     [Test]
     public void PlayerHealth_ReachingZero_TriggersGameOver()
     {
@@ -184,7 +167,6 @@ public class CoinRushTests
         Assert.AreEqual(0, health.CurrentHealth);
     }
 
-    // ACCEPTANCE: touching a spike in the physics world hurts the player.
     [UnityTest]
     public IEnumerator Acceptance_TouchingSpike_DamagesPlayer()
     {
@@ -198,7 +180,6 @@ public class CoinRushTests
         Assert.AreEqual(2, player.GetComponent<PlayerHealth>().CurrentHealth);
     }
 
-    // ACCEPTANCE: the bottomless pit ends the game.
     [UnityTest]
     public IEnumerator Acceptance_BottomlessPit_CausesGameOver()
     {
@@ -212,15 +193,12 @@ public class CoinRushTests
         Assert.AreEqual(GameState.Lost, gm.State);
     }
 
-    // ------------------------------------------------------------------ 3. MOVEMENT AND JUMPING
-
-    // UNIT
     [UnityTest]
     public IEnumerator Player_MovesRight_WhenInputIsRight()
     {
-        CreateGround(new Vector2(0f, -0.5f), new Vector2(60f, 1f)); // top surface at y = 0
+        CreateGround(new Vector2(0f, -0.5f), new Vector2(60f, 1f)); 
         PlayerController player = CreatePlayer(new Vector2(0f, 0.6f));
-        yield return new WaitForSecondsRealtime(0.4f);              // let the player land
+        yield return new WaitForSecondsRealtime(0.4f);             
 
         float startX = player.transform.position.x;
         player.SetHorizontalInput(1f);
@@ -229,7 +207,6 @@ public class CoinRushTests
         Assert.Greater(player.transform.position.x, startX + 2f);
     }
 
-    // UNIT
     [UnityTest]
     public IEnumerator Player_MovesLeft_WhenInputIsLeft()
     {
@@ -244,7 +221,6 @@ public class CoinRushTests
         Assert.Less(player.transform.position.x, startX - 2f);
     }
 
-    // UNIT / REGRESSION: jumping works on the ground but never in mid-air.
     [UnityTest]
     public IEnumerator Player_Jump_OnlyWorksWhenGrounded()
     {
@@ -264,7 +240,6 @@ public class CoinRushTests
         Assert.IsFalse(player.TryJump(), "No jumping in mid-air.");
     }
 
-    // REGRESSION: a player with nothing underneath cannot jump.
     [UnityTest]
     public IEnumerator Player_InAir_CannotJump()
     {
@@ -274,9 +249,6 @@ public class CoinRushTests
         Assert.IsFalse(player.TryJump());
     }
 
-    // ------------------------------------------------------------------ 4. FIVE COINS UNLOCK EXIT
-
-    // UNIT
     [Test]
     public void GameManager_FiveCoins_UnlocksExit()
     {
@@ -299,9 +271,6 @@ public class CoinRushTests
         Assert.AreEqual(50, gm.Score);
     }
 
-    // ------------------------------------------------------------------ 5. EXIT WITH FIVE COINS = VICTORY
-
-    // REGRESSION: the exit must not work early.
     [Test]
     public void ExitDoor_WhileLocked_DoesNotTriggerVictory()
     {
@@ -315,7 +284,6 @@ public class CoinRushTests
         Assert.AreEqual(GameState.Playing, gm.State);
     }
 
-    // UNIT
     [Test]
     public void ExitDoor_WithFiveCoins_TriggersVictory()
     {
@@ -331,19 +299,17 @@ public class CoinRushTests
         Assert.IsTrue(wonEventRaised);
     }
 
-    // ACCEPTANCE: the whole win path using real physics triggers:
-    // touch five coins -> exit unlocks -> walk into the exit -> victory.
     [UnityTest]
     public IEnumerator Acceptance_CollectFiveCoinsThenReachExit_Wins()
     {
         GameManager gm = CreateGameManager();
         PlayerController player = CreatePlayer(new Vector2(0f, 50f));
         Rigidbody2D body = player.GetComponent<Rigidbody2D>();
-        body.gravityScale = 0f; // Hold the player still in mid-air for a predictable test.
+        body.gravityScale = 0f; 
 
         for (int i = 0; i < 5; i++)
         {
-            CreateCoin(new Vector2(0f, 50f)); // Five coins overlapping the player.
+            CreateCoin(new Vector2(0f, 50f));
         }
 
         CreateExit(new Vector2(20f, 50f));
@@ -354,7 +320,7 @@ public class CoinRushTests
         Assert.IsTrue(gm.IsExitUnlocked);
         Assert.AreEqual(GameState.Playing, gm.State);
 
-        body.position = new Vector2(20f, 50f); // Move the player into the exit.
+        body.position = new Vector2(20f, 50f); 
         body.WakeUp();
 
         yield return new WaitForSecondsRealtime(0.3f);
@@ -362,15 +328,12 @@ public class CoinRushTests
         Assert.AreEqual(GameState.Won, gm.State, "Touching the unlocked exit should win the game.");
     }
 
-    // ------------------------------------------------------------------ LEVEL
-
-    // REGRESSION: the generated level must contain exactly enough coins to unlock the exit.
     [UnityTest]
     public IEnumerator LevelBuilder_CreatesFiveCoinsAndOneExit()
     {
         GameObject root = Make("Level Root");
         GameManager gm = root.AddComponent<GameManager>();
-        root.AddComponent<LevelBuilder>(); // Builds the level in Awake.
+        root.AddComponent<LevelBuilder>(); 
 
         yield return null;
 

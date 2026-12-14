@@ -1,16 +1,12 @@
 using UnityEngine;
 
-/// <summary>
-/// Makes the (orthographic) camera follow the player horizontally and a little vertically,
-/// without showing space beyond the left/right edges of the level.
-/// </summary>
 [RequireComponent(typeof(Camera))]
 public class CameraFollow : MonoBehaviour
 {
     public Transform target;
     public float smoothSpeed = 8f;
     public float yOffset = 2f;
-    public float minY = 2.5f;      // Camera never goes lower, so falling into a pit is visible.
+    public float minY = 2.5f;      
     public float levelLeft = -10f;
     public float levelRight = 59f;
 
@@ -35,7 +31,7 @@ public class CameraFollow : MonoBehaviour
         return new Vector3(x, y, transform.position.z);
     }
 
-    /// <summary>Jumps straight to the target (used once at level start).</summary>
+
     public void Snap()
     {
         if (target == null) return;

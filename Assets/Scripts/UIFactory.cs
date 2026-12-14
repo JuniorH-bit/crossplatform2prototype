@@ -3,15 +3,10 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>
-/// Small helper that builds Unity UI (uGUI Canvas, Text, Button, Image) from code.
-/// Building the UI in code means there are no Inspector references to forget to connect.
-/// </summary>
 public static class UIFactory
 {
     private static Font cachedFont;
 
-    /// <summary>Unity's built-in font (no font asset needed).</summary>
     public static Font DefaultFont
     {
         get
@@ -29,7 +24,6 @@ public static class UIFactory
         }
     }
 
-    /// <summary>Creates a full-screen overlay Canvas that scales with screen size.</summary>
     public static Canvas CreateCanvas(string name, Transform parent, int sortingOrder)
     {
         GameObject go = new GameObject(name);
@@ -52,7 +46,6 @@ public static class UIFactory
         return canvas;
     }
 
-    /// <summary>Creates a full-screen coloured panel.</summary>
     public static GameObject CreatePanel(Transform parent, string name, Color color)
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -65,7 +58,6 @@ public static class UIFactory
         return go;
     }
 
-    /// <summary>Creates a Text label with a dark outline so it is readable on any background.</summary>
     public static Text CreateText(Transform parent, string name, string content, int fontSize,
                                   TextAnchor alignment, Color color)
     {
@@ -88,7 +80,6 @@ public static class UIFactory
         return text;
     }
 
-    /// <summary>Creates a clickable Button with a centred label.</summary>
     public static Button CreateButton(Transform parent, string name, string label, Vector2 anchoredPosition,
                                       Vector2 size, Color backgroundColor, UnityAction onClick)
     {
@@ -113,7 +104,6 @@ public static class UIFactory
         return button;
     }
 
-    /// <summary>Positions a RectTransform using a single anchor point.</summary>
     public static void SetRect(RectTransform rect, Vector2 anchor, Vector2 pivot, Vector2 anchoredPosition, Vector2 size)
     {
         rect.anchorMin = anchor;
@@ -123,7 +113,6 @@ public static class UIFactory
         rect.sizeDelta = size;
     }
 
-    /// <summary>Makes a RectTransform fill its parent.</summary>
     public static void Stretch(RectTransform rect)
     {
         rect.anchorMin = Vector2.zero;
@@ -132,7 +121,6 @@ public static class UIFactory
         rect.offsetMax = Vector2.zero;
     }
 
-    /// <summary>UI buttons only work if the scene contains an EventSystem.</summary>
     public static void EnsureEventSystem()
     {
         if (Object.FindFirstObjectByType<EventSystem>() != null)

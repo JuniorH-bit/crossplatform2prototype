@@ -2,12 +2,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// Main menu scene logic: game title, Play Game button and Quit Game button.
-/// The UI is built in code (see UIFactory), so there is nothing to wire up in the Inspector.
-/// PlayGame() and QuitGame() are public so you can ALSO hook them to editor-made buttons
-/// (untick "Build Ui At Runtime" if you do that).
-/// </summary>
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private bool buildUiAtRuntime = true;
@@ -16,7 +10,7 @@ public class MainMenu : MonoBehaviour
 
     private void Start()
     {
-        Time.timeScale = 1f; // Coming back from a win/lose screen leaves time frozen otherwise.
+        Time.timeScale = 1f; 
 
         Camera cam = Camera.main;
         if (cam != null)
@@ -31,18 +25,16 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    /// <summary>Loads the game scene. Connected to the Play Game button.</summary>
     public void PlayGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameManager.GameScene);
     }
 
-    /// <summary>Quits the application. Connected to the Quit Game button.</summary>
     public void QuitGame()
     {
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false; // Quit() does nothing inside the editor.
+        UnityEditor.EditorApplication.isPlaying = false; 
 #else
         Application.Quit();
 #endif
@@ -69,7 +61,6 @@ public class MainMenu : MonoBehaviour
         UIFactory.CreateButton(canvas.transform, "Play Button", "Play Game", new Vector2(0f, 0f),
                                new Vector2(480f, 110f), new Color(0.15f, 0.65f, 0.25f), PlayGame);
 
-        // Application.Quit does nothing in a browser, so hide the Quit button on WebGL.
         if (Application.platform != RuntimePlatform.WebGLPlayer)
         {
             UIFactory.CreateButton(canvas.transform, "Quit Button", "Quit Game", new Vector2(0f, -140f),

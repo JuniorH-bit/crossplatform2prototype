@@ -1,11 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Builds and updates the in-game UI: score, coins, health, hint messages,
-/// and the Victory / Game Over screens (each with Restart and Main Menu buttons).
-/// It only DISPLAYS state - the rules live in GameManager and PlayerHealth.
-/// </summary>
 public class GameHUD : MonoBehaviour
 {
     private Text scoreText;
@@ -72,14 +67,11 @@ public class GameHUD : MonoBehaviour
 
     private void Update()
     {
-        // Hide the hint message once its time is up (unscaled so it works while paused).
         if (hintText != null && hintText.gameObject.activeSelf && Time.unscaledTime > hintHideTime)
         {
             hintText.gameObject.SetActive(false);
         }
     }
-
-    // ---------------------------------------------------------------- building
 
     private void BuildHud(Transform parent)
     {
@@ -129,8 +121,6 @@ public class GameHUD : MonoBehaviour
         return panel;
     }
 
-    // ---------------------------------------------------------------- updating
-
     private void RefreshStats()
     {
         if (manager != null)
@@ -175,8 +165,6 @@ public class GameHUD : MonoBehaviour
         RefreshStats();
         gameOverPanel.SetActive(true);
     }
-
-    // ---------------------------------------------------------------- buttons
 
     private void OnRestartClicked()
     {

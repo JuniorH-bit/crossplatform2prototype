@@ -1,10 +1,6 @@
 using System;
 using UnityEngine;
 
-/// <summary>
-/// Stores the player's health (3 points) and handles taking damage.
-/// A short invulnerability window stops one spike from removing all health in a few frames.
-/// </summary>
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 3;
@@ -14,7 +10,6 @@ public class PlayerHealth : MonoBehaviour
     public int CurrentHealth { get; private set; }
     public bool IsDead => CurrentHealth <= 0;
 
-    /// <summary>Seconds of protection after a hit. Public so tests can set it to 0.</summary>
     public float InvulnerabilityDuration
     {
         get => invulnerabilityDuration;
@@ -33,7 +28,6 @@ public class PlayerHealth : MonoBehaviour
         renderers = GetComponentsInChildren<SpriteRenderer>();
     }
 
-    /// <summary>Removes health. Returns true if damage was actually applied.</summary>
     public bool TakeDamage(int amount)
     {
         if (IsDead || amount <= 0)
@@ -43,14 +37,13 @@ public class PlayerHealth : MonoBehaviour
 
         if (Time.time < invulnerableUntil)
         {
-            return false; // Still protected from the previous hit.
+            return false; 
         }
 
         ApplyDamage(amount);
         return true;
     }
 
-    /// <summary>Instantly removes all health (used by the bottomless pit).</summary>
     public void Kill()
     {
         if (IsDead)
@@ -63,7 +56,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void ApplyDamage(int amount)
     {
-        CurrentHealth = Mathf.Max(0, CurrentHealth - amount); // Never negative.
+        CurrentHealth = Mathf.Max(0, CurrentHealth - amount); 
         invulnerableUntil = Time.time + invulnerabilityDuration;
         HealthChanged?.Invoke();
 
@@ -78,7 +71,6 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    // Blink the player while invulnerable so the hit is visible.
     private void Update()
     {
         if (renderers == null)

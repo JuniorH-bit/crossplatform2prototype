@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// A collectable coin. Uses a trigger collider: when the player touches it,
-/// the coin tells the GameManager to add score, then removes itself.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class Coin : MonoBehaviour
 {
@@ -20,7 +16,7 @@ public class Coin : MonoBehaviour
     private void Awake()
     {
         coinCollider = GetComponent<Collider2D>();
-        coinCollider.isTrigger = true; // Coins must be triggers so the player passes through them.
+        coinCollider.isTrigger = true; 
     }
 
     private void Start()
@@ -28,7 +24,6 @@ public class Coin : MonoBehaviour
         startPosition = transform.position;
     }
 
-    // Gentle up-and-down animation so coins are easy to spot.
     private void Update()
     {
         if (IsCollected) return;
@@ -43,10 +38,6 @@ public class Coin : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Collects the coin. Returns false if it was already collected, which is what
-    /// prevents the same coin from being counted twice.
-    /// </summary>
     public bool Collect()
     {
         if (IsCollected)

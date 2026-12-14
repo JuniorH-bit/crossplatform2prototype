@@ -1,10 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Handles player movement (A/D or Left/Right arrows) and jumping (Space).
-/// Uses Rigidbody2D for physics and a small box check under the feet so the
-/// player can only jump while standing on something solid.
-/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(PlayerHealth))]
@@ -19,7 +14,6 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Tests switch this off and drive the player through SetHorizontalInput / TryJump.")]
     [SerializeField] private bool useKeyboardInput = true;
 
-    // How far below the feet we look for ground.
     private const float GroundCheckDistance = 0.08f;
 
     private Rigidbody2D body;
@@ -40,14 +34,12 @@ public class PlayerController : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         box = GetComponent<BoxCollider2D>();
 
-        // Configure the physics body in code so it is identical in every scene and test.
         body.gravityScale = gravityScale;
-        body.freezeRotation = true;                                  // Player must not tip over.
+        body.freezeRotation = true;                              
         body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-        body.interpolation = RigidbodyInterpolation2D.Interpolate;   // Smooth movement.
-        body.sleepMode = RigidbodySleepMode2D.NeverSleep;            // Keep trigger events reliable.
+        body.interpolation = RigidbodyInterpolation2D.Interpolate;  
+        body.sleepMode = RigidbodySleepMode2D.NeverSleep;           
 
-        // Zero friction so the player does not stick to walls or platform edges.
         PhysicsMaterial2D slippery = new PhysicsMaterial2D("PlayerNoFriction")
         {
             friction = 0f,
@@ -63,7 +55,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // Ignore input once the game is won or lost.
         if (GameManager.Instance != null && !GameManager.Instance.IsPlaying)
         {
             HorizontalInput = 0f;
@@ -80,7 +71,6 @@ public class PlayerController : MonoBehaviour
             TryJump();
         }
 
-        // Releasing Space early cuts the jump short, giving a variable jump height.
         if (Input.GetKeyUp(KeyCode.Space) && body.linearVelocity.y > 0f)
         {
             body.linearVelocity = new Vector2(body.linearVelocity.x, body.linearVelocity.y * 0.5f);
@@ -89,20 +79,16 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Horizontal speed comes from input; vertical speed is left to gravity/jumping.
         body.linearVelocity = new Vector2(HorizontalInput * moveSpeed, body.linearVelocity.y);
     }
 
-    /// <summary>Sets left/right input (-1 to 1). Used by tests; keyboard code uses it too.</summary>
     public void SetHorizontalInput(float value)
     {
         HorizontalInput = Mathf.Clamp(value, -1f, 1f);
     }
 
-    /// <summary>Jumps if grounded. Returns true if a jump happened.</summary>
     public bool TryJump()
     {
-        // Already moving upwards means a jump is in progress.
         if (body.linearVelocity.y > 0.5f)
         {
             return false;
@@ -117,7 +103,6 @@ public class PlayerController : MonoBehaviour
         return true;
     }
 
-    /// <summary>True when a solid (non-trigger) collider is directly under the feet.</summary>
     public bool IsGrounded()
     {
         Bounds b = box.bounds;
@@ -129,7 +114,7 @@ public class PlayerController : MonoBehaviour
         {
             if (hit == box || hit.isTrigger)
             {
-                continue; // Ignore ourselves and triggers (coins, spikes, exit).
+                continue; 
             }
 
             return true;

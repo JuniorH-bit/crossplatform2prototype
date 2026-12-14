@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Anything that hurts the player on touch (spikes, bottomless pit).
-/// Uses a trigger collider. Set "Instant Kill" for the pit.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class Hazard : MonoBehaviour
 {
@@ -18,7 +14,6 @@ public class Hazard : MonoBehaviour
         GetComponent<Collider2D>().isTrigger = true;
     }
 
-    /// <summary>Lets code (LevelBuilder, tests) configure a hazard after adding it.</summary>
     public void Configure(int damageAmount, bool kill)
     {
         damage = damageAmount;
@@ -30,7 +25,6 @@ public class Hazard : MonoBehaviour
         Hurt(other);
     }
 
-    // Stay: if the player is still touching the hazard when invulnerability ends, they get hurt again.
     private void OnTriggerStay2D(Collider2D other)
     {
         Hurt(other);

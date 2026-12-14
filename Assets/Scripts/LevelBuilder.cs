@@ -1,14 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Builds the whole Coin Rush level from code: platforms, spikes, pit, five coins,
-/// exit door, player, camera and HUD. Attach this (with GameManager) to ONE empty
-/// GameObject in the Game scene - no other setup is needed.
-///
-/// Level layout (x positions, ground top is y = 0):
-///   Ground 1  -10 .. 8      Ground 2  11 .. 24     stone 25.5 .. 27.5 (y 1.5)
-///   Ground 3   29 .. 41     Ground 4  45 .. 59     exit door at x = 56
-/// </summary>
 [DefaultExecutionOrder(-50)] // After GameManager (-100), before everything else.
 public class LevelBuilder : MonoBehaviour
 {
@@ -29,7 +20,6 @@ public class LevelBuilder : MonoBehaviour
         }
     }
 
-    /// <summary>Creates every object in the level (all become children of this GameObject).</summary>
     public void Build()
     {
         // Safety net: the level needs a GameManager.
@@ -51,8 +41,6 @@ public class LevelBuilder : MonoBehaviour
         hud.AddComponent<GameHUD>();
     }
 
-    // ---------------------------------------------------------------- terrain
-
     private void BuildTerrain()
     {
         CreatePlatform("Ground 1", -1f, 0f, 18f, 4f);
@@ -64,7 +52,6 @@ public class LevelBuilder : MonoBehaviour
         CreatePlatform("Floating Platform 1", 19f, 2.2f, 3f, 0.4f);
         CreatePlatform("Floating Platform 2", 35f, 2.2f, 3f, 0.4f);
 
-        // Invisible walls so the player cannot walk off either end of the level.
         CreateWall("Left Wall", -10.5f);
         CreateWall("Right Wall", 59.5f);
     }
@@ -76,7 +63,6 @@ public class LevelBuilder : MonoBehaviour
         CreateSpike("Spike 3", 38f, 0f);
         CreateSpike("Spike 4", 50f, 0f);
 
-        // Bottomless pit: a big trigger below the level that kills instantly.
         GameObject pit = new GameObject("Pit Kill Zone");
         pit.transform.SetParent(transform, false);
         pit.transform.position = new Vector3(25f, -7f, 0f);
@@ -113,16 +99,12 @@ public class LevelBuilder : MonoBehaviour
         door.AddComponent<ExitDoor>();
     }
 
-    // ---------------------------------------------------------------- player & camera
-
     private PlayerController BuildPlayer(Vector2 position)
     {
         GameObject playerObject = new GameObject("Player");
         playerObject.transform.SetParent(transform, false);
         playerObject.transform.position = position;
 
-        // Visuals are children so the collider keeps its exact size.
-        // They are created BEFORE the scripts so PlayerHealth can find them in Awake (for blinking).
         CreateSprite("Body", playerObject.transform, SpriteFactory.Square, Vector3.zero,
                      new Vector2(0.8f, 1f), new Color(1f, 0.55f, 0.1f), 5);
         CreateSprite("Left Eye", playerObject.transform, SpriteFactory.Square, new Vector3(-0.15f, 0.22f, 0f),
@@ -134,7 +116,6 @@ public class LevelBuilder : MonoBehaviour
         CreateSprite("Right Pupil", playerObject.transform, SpriteFactory.Square, new Vector3(0.18f, 0.22f, 0f),
                      new Vector2(0.09f, 0.09f), Color.black, 7);
 
-        // RequireComponent automatically adds Rigidbody2D, BoxCollider2D and PlayerHealth.
         PlayerController controller = playerObject.AddComponent<PlayerController>();
         playerObject.GetComponent<BoxCollider2D>().size = new Vector2(0.8f, 1f);
         return controller;
@@ -168,8 +149,6 @@ public class LevelBuilder : MonoBehaviour
         follow.Snap();
     }
 
-    // ---------------------------------------------------------------- helpers
-
     private SpriteRenderer CreateSprite(string objectName, Transform parent, Sprite sprite, Vector3 localPosition,
                                         Vector2 scale, Color color, int sortingOrder)
     {
@@ -185,7 +164,6 @@ public class LevelBuilder : MonoBehaviour
         return sr;
     }
 
-    /// <summary>A solid platform whose TOP surface is at topY. Brown body with a green grass strip.</summary>
     private void CreatePlatform(string objectName, float centerX, float topY, float width, float height)
     {
         GameObject platform = new GameObject(objectName);
